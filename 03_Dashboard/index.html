@@ -1,0 +1,601 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kosova 2035 — Adäquanz-Dashboard</title>
+<style>
+  :root{
+    --navy:#0b2230; --navy2:#12384a; --amber:#f0a03c; --amber2:#ffd08a;
+    --teal:#287c78; --paper:#f4efe6; --card:#fffdf8; --ink:#12242c;
+    --muted:#5c6d75; --line:#ddd4c4; --ok:#2c7a4b; --bad:#b23a3a;
+    --blue:#2f6f9f; --shadow:0 12px 34px rgba(11,34,48,.09);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+       font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  .wrap{max-width:1240px;margin:0 auto}
+  a{color:var(--teal)}
+  header.hero{background:radial-gradient(1100px 520px at 88% -12%,#1d5368 0%,var(--navy) 58%);
+       color:#fff;padding:44px 24px 34px;position:relative;overflow:hidden}
+  header.hero:after{content:"";position:absolute;right:-110px;bottom:-150px;width:440px;height:440px;
+       border:1px solid rgba(255,255,255,.12);border-radius:50%;pointer-events:none}
+  header.hero .wrap{position:relative;z-index:1}
+  .topline{display:flex;justify-content:space-between;gap:18px;align-items:flex-start;flex-wrap:wrap}
+  .eyebrow{color:var(--amber2);font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:800}
+  h1{font-size:clamp(34px,5.4vw,62px);line-height:.98;letter-spacing:-.03em;margin:14px 0 12px;max-width:900px}
+  .dek{color:#c9d9df;font-size:clamp(16px,1.55vw,20px);max-width:830px;margin:0}
+  .lang{display:flex;gap:6px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);
+       border-radius:9px;padding:4px}
+  .lang button{background:transparent;border:0;color:#d9e6ea;font-weight:750;font-size:13px;
+       padding:7px 10px;border-radius:6px;cursor:pointer}
+  .lang button.active{background:var(--amber);color:#1a1208}
+  .hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:26px;max-width:940px}
+  .hero-stat{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);
+       border-radius:12px;padding:12px 14px}
+  .hero-stat b{display:block;font-size:24px;line-height:1.1;color:#fff;font-variant-numeric:tabular-nums}
+  .hero-stat span{display:block;color:#b9ccd4;font-size:11px;letter-spacing:.06em;text-transform:uppercase;margin-top:4px}
+  .hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+  .hero-actions a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.28);
+       padding:8px 12px;border-radius:8px;font-size:13px}
+  .hero-actions a.primary{background:var(--amber);border-color:var(--amber);color:#1a1208;font-weight:750}
+  .how{background:#fff;border-bottom:1px solid var(--line)}
+  .how-inner{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;padding:18px 24px}
+  .how div{font-size:12.5px;color:var(--muted);line-height:1.45}
+  .how h3{font-size:13px;color:var(--navy);margin:0 0 4px}
+  .context{background:#fff;border-bottom:1px solid var(--line)}
+  .context-inner{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:1.45fr .55fr;gap:28px;
+       padding:26px 24px;align-items:start}
+  .context .eyebrow{color:#a85f00}
+  .context h2{font-size:clamp(22px,2.6vw,30px);line-height:1.12;letter-spacing:-.02em;margin:7px 0 10px}
+  .context p{font-size:14.5px;color:#3d5058;margin:0 0 9px;max-width:780px}
+  .context p.source{font-size:11.5px;color:#7b8a91;margin-top:4px}
+  .context-facts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .context-facts div{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:11px}
+  .context-facts b{display:block;font-size:22px;line-height:1.1;color:var(--navy)}
+  .context-facts span{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-top:3px}
+  main{max-width:1240px;margin:24px auto 70px;padding:0 20px;display:grid;
+       grid-template-columns:370px minmax(0,1fr);gap:22px;align-items:start}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+  .controls{padding:20px;position:sticky;top:18px}
+  .panel-head{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+  .step{background:var(--amber);color:#1a1208;border-radius:7px;font-size:11px;font-weight:900;
+       padding:4px 7px;letter-spacing:.04em}
+  h2{font-size:19px;letter-spacing:-.01em;margin:0}
+  .sub{font-size:13px;color:var(--muted);margin:4px 0 16px}
+  .presets{display:grid;gap:8px;margin:0 0 18px}
+  .presets button{text-align:left;border:1px solid var(--line);background:#fbf7ef;color:var(--navy);
+       border-radius:10px;padding:10px 12px;cursor:pointer;font-size:13px;line-height:1.3}
+  .presets button b{display:block;font-size:13.5px}
+  .presets button span{color:var(--muted);font-size:11.5px}
+  .presets button:hover,.presets button.active{border-color:var(--amber);background:#fff3df}
+  .row{margin:0 0 15px}
+  .row label{display:flex;justify-content:space-between;gap:10px;align-items:baseline;font-weight:700;font-size:13.5px;margin-bottom:4px}
+  .row label output{color:#a85f00;font-variant-numeric:tabular-nums;font-size:13.5px}
+  input[type=range]{width:100%;accent-color:var(--amber);height:22px}
+  .scale{display:flex;justify-content:space-between;color:#8a989e;font-size:10px;margin-top:-2px}
+  .hint{font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;margin:14px 0 0}
+  .right{display:grid;gap:20px}
+  .statusline{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;
+       background:var(--navy);color:#fff;border-radius:16px;padding:18px 20px;box-shadow:var(--shadow)}
+  .statusline .label{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#9fb8c2;font-weight:800}
+  .statusline .big{font-size:22px;font-weight:850;line-height:1.2;margin-top:3px}
+  .statusline .small{font-size:13px;color:#c5d6dd;margin-top:3px}
+  .statusline .badge{font-size:12px;font-weight:800;padding:8px 12px;border-radius:999px;background:var(--ok);color:#fff;white-space:nowrap}
+  .statusline .badge.bad{background:var(--bad)}
+  .metrics{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+  .metric{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px;box-shadow:var(--shadow)}
+  .metric .v{font-size:clamp(17px,1.7vw,24px);font-weight:850;white-space:nowrap;line-height:1.05;font-variant-numeric:tabular-nums;color:var(--navy)}
+  .metric .k{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-top:6px;font-weight:750}
+  .metric .d{font-size:11px;color:#7b8a91;margin-top:3px;line-height:1.25}
+  .metric.ok .v{color:var(--ok)} .metric.bad .v{color:var(--bad)}
+  .progresscard{padding:15px 18px}
+  .progresshead{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:8px}
+  .bar{height:10px;background:#e9e1d3;border-radius:999px;overflow:hidden}
+  .bar i{display:block;height:100%;background:var(--ok);border-radius:999px;transition:width .25s}
+  .bar i.bad{background:var(--bad)}
+  .chartcard{padding:18px}
+  .charthead{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;margin-bottom:8px}
+  .charthead p{font-size:12.5px;color:var(--muted);margin:3px 0 0}
+  .legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);margin:4px 0 6px}
+  .legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px}
+  .chartcard svg{width:100%;height:auto;display:block}
+  .insight{padding:18px 20px;display:grid;grid-template-columns:1.15fr .85fr;gap:20px;align-items:start}
+  .insight h3{font-size:17px;margin:0 0 6px}
+  .insight p{margin:0;color:#3e5159;font-size:14px}
+  .recommend{background:#fff3df;border:1px solid #f0d0a3;border-radius:10px;padding:12px 14px;font-size:13px;color:#543313}
+  .recommend b{color:#7a3d00}
+  .compare{padding:18px}
+  .compare h3{font-size:16px;margin:0 0 10px}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{text-align:right;padding:8px 6px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+  th:first-child,td:first-child{text-align:left}
+  th{font-size:10.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+  tr.sel td{background:#fff3df;font-weight:750}
+  .glossary{padding:18px 20px}
+  .glossary dl{display:grid;grid-template-columns:140px 1fr;gap:8px 16px;margin:0}
+  .glossary dt{font-weight:800;color:var(--navy)}
+  .glossary dd{margin:0;color:var(--muted);font-size:13px;line-height:1.4}
+  abbr{text-decoration:underline dotted;text-underline-offset:2px;cursor:help}
+  .sources{padding:18px 20px}
+  .sources ol{margin:0;padding-left:20px}
+  .sources li{font-size:12.5px;color:#3e5159;margin:0 0 7px}
+  .sources li span{color:var(--muted)}
+  .foot{max-width:1240px;margin:0 auto 50px;padding:0 24px;color:var(--muted);font-size:12.5px}
+  .ai-note{max-width:1240px;margin:0 auto 34px;padding:13px 24px;color:#5e6e76;font-size:12px;
+       border-top:1px solid var(--line)}
+  .ai-note b{color:var(--navy)}
+  @media(max-width:1050px){
+    main{grid-template-columns:1fr}
+    .controls{position:static}
+    .metrics{grid-template-columns:repeat(3,1fr)}
+    .hero-stats{grid-template-columns:repeat(2,1fr)}
+    .insight{grid-template-columns:1fr}
+    .how-inner{grid-template-columns:1fr 1fr}
+    .context-inner{grid-template-columns:1fr}
+  }
+  @media(max-width:560px){
+    header.hero{padding:30px 18px 26px}
+    .metrics{grid-template-columns:1fr 1fr}
+    .statusline{grid-template-columns:1fr}
+    .glossary dl{grid-template-columns:1fr;gap:2px 0}
+    .glossary dd{margin-bottom:8px}
+    .how-inner{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero"><div class="wrap">
+  <div class="topline">
+    <div>
+      <div class="eyebrow" data-i18n="eyebrow">Kosova 2035 · Adäquanzmodell</div>
+      <h1 data-i18n="h1">Kann Kosova den Winter ohne Kohle decken?</h1>
+      <p class="dek" data-i18n="dek">Acht historische Wetterjahre, Stunde für Stunde. Stell PV, Wind,
+        Importe, Batterie und Kohle ein und sieh, ob der 3-h-Standard hält.</p>
+    </div>
+    <div class="lang" role="group" aria-label="Sprache">
+      <button id="btn-de" class="active" type="button">Deutsch</button>
+      <button id="btn-sq" type="button">Shqip</button>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat"><b>6.944</b><span data-i18n="hs1">GWh Nachfrage 2025</span></div>
+    <div class="hero-stat"><b>1.624</b><span data-i18n="hs2">MW Spitzenlast 2025</span></div>
+    <div class="hero-stat"><b>205</b><span data-i18n="hs3">Mio. € Importe Jan–Okt 2026</span></div>
+    <div class="hero-stat"><b>40,2 %</b><span data-i18n="hs4">können Wohnung nicht warm halten</span></div>
+  </div>
+  <div class="hero-actions">
+    <a class="primary" href="#dashboard" data-i18n="cta1">Szenario bauen</a>
+    <a href="#quellen" data-i18n="cta2">Quellen</a>
+    <a href="https://github.com/blurbler2/wir-retten-kosova" data-i18n="cta3">Quellcode</a>
+  </div>
+</div></header>
+
+<div class="how">
+  <div class="how-inner">
+    <div><h3 data-i18n="h1t">Was ist ein Adäquanzmodell?</h3>
+      <span data-i18n="h1b">Es prüft, ob Erzeugung, Speicher und Importe die Last in jeder Stunde decken.
+      „Adäquanz“ (engl. resource adequacy) ist der Fachbegriff dafür.</span></div>
+    <div><h3 data-i18n="h2t">Acht Wetterjahre?</h3>
+      <span data-i18n="h2b">2018–2025, jede Stunde: Temperatur, Globalstrahlung, Wind. Das sind
+      70.128 simulierte Stunden, keine Live-Prognose.</span></div>
+    <div><h3 data-i18n="h3t">Warum 3 h?</h3>
+      <span data-i18n="h3b">LOLE ≤ 3 h/a heißt: höchstens drei Stunden pro Jahr bleibt die Last
+      ungedeckt. Ein Planungsrichtwert, kein Naturgesetz.</span></div>
+    <div><h3 data-i18n="h4t">Woher die Zahlen?</h3>
+      <span data-i18n="h4b">Basis 2025: ERO, KOSTT, Ministerium für Wirtschaft. Wetter:
+      Open-Meteo/ERA5. Annahmen offen im Repo.</span></div>
+  </div>
+</div>
+
+<section class="context">
+  <div class="context-inner">
+    <div>
+      <div class="eyebrow" data-i18n="ctx-eyebrow">Die Lage · in 60 Sekunden</div>
+      <h2 data-i18n="ctx-h2">Im Dezember 2026 wurde der Strom planmäßig abgeschaltet.</h2>
+      <p data-i18n="ctx-p1">Kosova verbrauchte 2025 <b>6.944 GWh</b>, erzeugte aber nur
+        <b>5.298 GWh</b>. Fast <b>90 %</b> der Erzeugung kamen aus den alternden
+        Braunkohlekraftwerken Kosova A und B. Der Rest kam aus Importen: <b>1,96 TWh</b>
+        zu durchschnittlich <b>121,56 €/MWh</b>.</p>
+      <p data-i18n="ctx-p2">Am 10. Dezember 2026 ordnete KOSTT rotierende Abschaltungen an.
+        Block B1 von Kosova B war seit April wegen des EU-finanzierten Filterprojekts offline;
+        die Instandsetzung verzögerte sich. Die verfügbare Leistung sank auf rund
+        <b>635 MW</b>, die Last lag bei <b>1.370 MW</b> und mehr. Allein in den ersten acht
+        Dezembertagen kosteten Importe rund <b>40 Mio. €</b>.</p>
+      <p data-i18n="ctx-p3">Das ist keine reine Wetterfrage. Es ist die Summe aus alter
+        Infrastruktur, fehlender Reserve, blockierten Leitungen nach Serbien und einem
+        Strommarkt, der im Winter teuer wird. Das Dashboard zeigt, welche Kombination aus
+        Erzeugung, Speicher und Import den Standard hält — und welche nicht.</p>
+      <p class="source" data-i18n="ctx-src">Quellen: ERO-Jahresbericht 2025; KOSTT/Medien vom
+        10.12.2026; OECD 2025; Ministerium für Wirtschaft. Vollständig unten.</p>
+    </div>
+    <div class="context-facts">
+      <div><b>89 %</b><span data-i18n="cf1">Kohleanteil 2025</span></div>
+      <div><b>1,69 TWh</b><span data-i18n="cf2">Nettoimport 2025</span></div>
+      <div><b>0,635 GW</b><span data-i18n="cf3">verfügbar im Dezember 2026</span></div>
+      <div><b>3.297</b><span data-i18n="cf4">Beschäftigte im Kohlesektor</span></div>
+    </div>
+  </div>
+</section>
+
+<main id="dashboard">
+  <aside class="card controls">
+    <div class="panel-head"><span class="step">01</span><h2 data-i18n="ctrl-h">Stell die Zukunft ein</h2></div>
+    <p class="sub" data-i18n="ctrl-sub">Sechs Stellschrauben. Jede Änderung aktualisiert alle Kennzahlen.</p>
+
+    <div class="presets" id="presets"></div>
+    <div id="sliders"></div>
+
+    <p class="hint" data-i18n="ctrl-hint"><b>Kohle</b> ist die effektiv verfügbare Leistung, nicht die
+      Kessel-Nennleistung. <b>Import</b> ist die grenzüberschreitende Kapazität, keine Garantie.
+      <b>Batterie</b> 170 MW / 340 MWh.</p>
+  </aside>
+
+  <section class="right">
+    <div class="statusline">
+      <div>
+        <div class="label" data-i18n="st-label">Status dieses Szenarios</div>
+        <div class="big" id="status-title">Lade Daten …</div>
+        <div class="small" id="status-sub">8 Wetterjahre, stündlich.</div>
+      </div>
+      <div class="badge" id="status-badge">–</div>
+    </div>
+
+    <div class="metrics">
+      <div class="metric" id="m-lole"><div class="v">–</div><div class="k">LOLE max</div><div class="d" data-i18n="md1">schlechtestes Jahr</div></div>
+      <div class="metric" id="m-years"><div class="v">–</div><div class="k" data-i18n="mk2">Jahre ≤ 3 h</div><div class="d" data-i18n="md2">von 8 Jahren</div></div>
+      <div class="metric" id="m-eens"><div class="v">–</div><div class="k">EENS max</div><div class="d" data-i18n="md3">nicht gedeckte Energie</div></div>
+      <div class="metric" id="m-net"><div class="v">–</div><div class="k" data-i18n="mk4">Nettoimport ⌀</div><div class="d" data-i18n="md4">Import minus Export</div></div>
+      <div class="metric" id="m-res"><div class="v">–</div><div class="k" data-i18n="mk5">Erneuerbare</div><div class="d" data-i18n="md5">Anteil an der Last</div></div>
+    </div>
+
+    <div class="card progresscard">
+      <div class="progresshead"><span data-i18n="prog1">Jahre, die den Standard halten</span><span id="progress-label">– / 8</span></div>
+      <div class="bar"><i id="progress-bar" style="width:0%"></i></div>
+    </div>
+
+    <section class="card chartcard">
+      <div class="charthead">
+        <div><h2 data-i18n="chart-h">Lastabwurf je Wetterjahr</h2>
+          <p data-i18n="chart-p">Jeder Balken ist ein Jahr. Grün = Standard gehalten, blau = verfehlt.
+          Die rote Linie ist der 3-h-Standard.</p></div>
+      </div>
+      <div class="legend"><span><i style="background:#2c7a4b"></i><span data-i18n="leg-ok">Jahr ≤ 3 h</span></span><span><i style="background:#2f6f9f"></i><span data-i18n="leg-bad">Jahr &gt; 3 h</span></span><span><i style="background:#b23a3a"></i><span data-i18n="leg-line">3-h-Standard</span></span></div>
+      <svg id="chart" viewBox="0 0 820 300" role="img" aria-label="LOLE je Wetterjahr"></svg>
+    </section>
+
+    <section class="card insight">
+      <div>
+        <h3 data-i18n="ins-h">Was heißt das?</h3>
+        <p id="interpretation">Lade Daten …</p>
+      </div>
+      <div class="recommend" id="recommendation">–</div>
+    </section>
+
+    <section class="card compare">
+      <h3 data-i18n="cmp-h">Der Vergleich auf einen Blick</h3>
+      <table>
+        <thead><tr><th data-i18n="cmp1">Szenario</th><th>LOLE max</th><th data-i18n="cmp2">Jahre ≤ 3 h</th><th>EENS max</th><th data-i18n="cmp3">Nettoimport</th></tr></thead>
+        <tbody id="compare-body"></tbody>
+      </table>
+    </section>
+
+    <section class="card glossary" aria-labelledby="gloss">
+      <h2 id="gloss" data-i18n="gl-h">Abkürzungen, kurz erklärt</h2>
+      <p class="sub" data-i18n="gl-sub">Kurzdefinitionen.</p>
+      <dl id="gloss-body"></dl>
+    </section>
+
+    <section class="card sources" id="quellen" aria-labelledby="src">
+      <h2 id="src" data-i18n="src-h">Quellen</h2>
+      <p class="sub" data-i18n="src-sub">Jede Zahl im Text hat hier ihre Quelle. Stand: 10. Dezember 2026.</p>
+      <ol id="source-list"></ol>
+    </section>
+  </section>
+</main>
+
+<div class="ai-note"><b data-i18n="ai-b">KI-Hinweis:</b> <span data-i18n="ai-t">Für dieses Projekt wurden
+  KI-Werkzeuge für Recherche, Code und Text verwendet. Die Inhalte wurden redaktionell geprüft;
+  alle Modellzahlen sind über das offene Repo reproduzierbar. Fehler bitte im
+  <a href="https://github.com/blurbler2/wir-retten-kosova/issues">Repo</a> melden.</span></div>
+
+<footer class="foot">
+  <span data-i18n="foot1">Wetter: Open-Meteo/ERA5, 2018–2025, Prishtina/Kitka/Peja. Eigenes Modell v1.0.</span>
+  <a href="https://github.com/blurbler2/wir-retten-kosova">Repo</a> ·
+  <a href="https://github.com/blurbler2/wir-retten-kosova/blob/main/04_Dokumente/de/05_Elektrotechnik.md" data-i18n="foot2">Methodik</a> ·
+  <a href="https://github.com/blurbler2/wir-retten-kosova/blob/main/04_Dokumente/de/08_Quellen.md" data-i18n="foot3">Quellenverzeichnis</a>
+</footer>
+
+<script>
+const SOURCES = [
+  ["ERO (2026): Annual Report 2025. Prishtina.", "https://www.ero-ks.org/zrre/sites/default/files/Publikimet/Raportet%20Vjetor/ERO_Annual%20Report%202025%20-_0.pdf"],
+  ["KOSTT (2026): Installed capacities of generation 2026.", "https://kostt.com/Content/ViewFiles/Transparency/BasicMarketDataOnGeneration/Kapacitetet%20e%20instaluara%20te%20njesive%20gjeneruese.pdf"],
+  ["KOSTT (2025): Transmission Development Plan 2025–2034.", "https://kostt.com/Content/ViewFiles/Index/EN/Transmission%20Development%20Plan%202025-2034.pdf"],
+  ["Ministerium für Wirtschaft (2023): Energy Strategy 2022–2031.", "https://me.rks-gov.net/wp-content/uploads/2023/04/Energy-Strategy-of-the-Republic-of-Kosovo-2022-2031-1-1.pdf"],
+  ["Regierung Kosovas (2026): Just Transition Roadmap.", "https://me.rks-gov.net/wp-content/uploads/2026/06/JUST-TRANSITION-ROADMAP.pdf"],
+  ["Europäische Kommission (2026): Kosova Report 2026, SWD(2026) 692.", "https://enlargement.ec.europa.eu/document/download/fbf2d883-1d14-4e09-8aba-c904ba0d5d9b_en?filename=kosovo-report-2026.pdf"],
+  ["OECD (2025): Energy Prices and Subsidies in the Western Balkans.", "https://www.oecd.org/content/dam/oecd/en/publications/reports/2025/05/energy-prices-and-subsidies-in-the-western-balkans_41eed42b/082ea26a-en.pdf"],
+  ["Ember (2026): Electricity data 2025.", "https://ember-energy.org/data/"],
+  ["KOSTT/KEDS/KESCO (10.12.2026): Rotierende Abschaltungen.", "https://pamfleti.net/english/kosova/kosova-perballet-me-mungese-te-energjise-nisin-nderprerjet-me-orar-i366139"],
+  ["Vreme (10.12.2026): Produktionsausfall B1, Importkosten.", "https://vreme.com/en/ekonomija/kosovo-problem-termoelektrana-uvozi-struja-kurti-eu/"],
+  ["Reporteri (13.11.2026): 205 Mio. € Importe Jan–Okt 2026.", "https://reporteri.net/sq/lajme/paralajmerime-per-dimer-te-veshtire-me-rrymen-bizneset-dhe-qytetaret-perballe-kostove-te-larta/"],
+  ["IntelliNews (16.11.2026): 60-Tage-Energienotstand.", "http://www.intellinews.com/kosovo-bans-electricity-trading-by-companies-linked-to-serbias-declares-60-day-energy-emergency-485434?source=kosovo"],
+  ["MrEast (18.08.2026): Serbien blockiert Grenzkapazität.", "https://www.mreast.eu/2026/08/kosovo-presses-eu-as-serbia-withholds-grid-access/"],
+  ["WHO/HEAL (2021): Luftqualität und Gesundheit in Prishtina.", "https://www.env-health.org/wp-content/uploads/2021/12/AQ_City_briefings_Pristina.pdf"],
+  ["World Bank (2024): Kosova Country Compendium, Braunkohlereserven.", "https://documents1.worldbank.org/curated/en/099100324121037634/pdf/P17920519a54a30bb1abe41c87eaa27d582.pdf"]
+];
+
+const I18N = {
+  de: {
+    eyebrow:"Kosova 2035 · Adäquanzmodell", h1:"Kann Kosova den Winter ohne Kohle decken?",
+    dek:"Acht historische Wetterjahre, Stunde für Stunde. Stell PV, Wind, Importe, Batterie und Kohle ein und sieh, ob der 3-h-Standard hält.",
+    hs1:"GWh Nachfrage 2025", hs2:"MW Spitzenlast 2025", hs3:"Mio. € Importe Jan–Okt 2026", hs4:"können Wohnung nicht warm halten",
+    cta1:"Szenario bauen", cta2:"Quellen", cta3:"Quellcode",
+    h1t:"Was ist ein Adäquanzmodell?", h1b:"Es prüft, ob Erzeugung, Speicher und Importe die Last in jeder Stunde decken. „Adäquanz“ (engl. resource adequacy) ist der Fachbegriff dafür.",
+    h2t:"Acht Wetterjahre?", h2b:"2018–2025, jede Stunde: Temperatur, Globalstrahlung, Wind. Das sind 70.128 simulierte Stunden, keine Live-Prognose.",
+    h3t:"Warum 3 h?", h3b:"LOLE ≤ 3 h/a heißt: höchstens drei Stunden pro Jahr bleibt die Last ungedeckt. Ein Planungsrichtwert, kein Naturgesetz.",
+    h4t:"Woher die Zahlen?", h4b:"Basis 2025: ERO, KOSTT, Ministerium für Wirtschaft. Wetter: Open-Meteo/ERA5. Annahmen offen im Repo.",
+    "ctx-eyebrow":"Die Lage · in 60 Sekunden", "ctx-h2":"Im Dezember 2026 wurde der Strom planmäßig abgeschaltet.",
+    "ctx-p1":"Kosova verbrauchte 2025 <b>6.944 GWh</b>, erzeugte aber nur <b>5.298 GWh</b>. Fast <b>90 %</b> der Erzeugung kamen aus den alternden Braunkohlekraftwerken Kosova A und B. Der Rest kam aus Importen: <b>1,96 TWh</b> zu durchschnittlich <b>121,56 €/MWh</b>.",
+    "ctx-p2":"Am 10. Dezember 2026 ordnete KOSTT rotierende Abschaltungen an. Block B1 von Kosova B war seit April wegen des EU-finanzierten Filterprojekts offline; die Instandsetzung verzögerte sich. Die verfügbare Leistung sank auf rund <b>635 MW</b>, die Last lag bei <b>1.370 MW</b> und mehr. Allein in den ersten acht Dezembertagen kosteten Importe rund <b>40 Mio. €</b>.",
+    "ctx-p3":"Das ist keine reine Wetterfrage. Es ist die Summe aus alter Infrastruktur, fehlender Reserve, blockierten Leitungen nach Serbien und einem Strommarkt, der im Winter teuer wird. Das Dashboard zeigt, welche Kombination aus Erzeugung, Speicher und Import den Standard hält — und welche nicht.",
+    "ctx-src":"Quellen: ERO-Jahresbericht 2025; KOSTT/Medien vom 10.12.2026; OECD 2025; Ministerium für Wirtschaft. Vollständig unten.",
+    cf1:"Kohleanteil 2025", cf2:"Nettoimport 2025", cf3:"verfügbar im Dezember 2026", cf4:"Beschäftigte im Kohlesektor",
+    "ctrl-h":"Stell die Zukunft ein", "ctrl-sub":"Sechs Stellschrauben. Jede Änderung aktualisiert alle Kennzahlen.",
+    "ctrl-hint":"<b>Kohle</b> ist die effektiv verfügbare Leistung, nicht die Kessel-Nennleistung. <b>Import</b> ist die grenzüberschreitende Kapazität, keine Garantie. <b>Batterie</b> 170 MW / 340 MWh.",
+    "st-label":"Status dieses Szenarios", md1:"schlechtestes Jahr", mk2:"Jahre ≤ 3 h", md2:"von 8 Jahren", md3:"nicht gedeckte Energie", mk4:"Nettoimport ⌀", md4:"Import minus Export", mk5:"Erneuerbare", md5:"Anteil an der Last",
+    prog1:"Jahre, die den Standard halten", "chart-h":"Lastabwurf je Wetterjahr", "chart-p":"Jeder Balken ist ein Jahr. Grün = Standard gehalten, blau = verfehlt. Die rote Linie ist der 3-h-Standard.",
+    "leg-ok":"Jahr ≤ 3 h", "leg-bad":"Jahr > 3 h", "leg-line":"3-h-Standard",
+    "ins-h":"Was heißt das?", "cmp-h":"Der Vergleich auf einen Blick", cmp1:"Szenario", cmp2:"Jahre ≤ 3 h", cmp3:"Nettoimport",
+    "gl-h":"Abkürzungen, kurz erklärt", "gl-sub":"Kurzdefinitionen.",
+    "src-h":"Quellen", "src-sub":"Jede Zahl im Text hat hier ihre Quelle. Stand: 10. Dezember 2026.",
+    "ai-b":"KI-Hinweis:", "ai-t":"Für dieses Projekt wurden KI-Werkzeuge für Recherche, Code und Text verwendet. Die Inhalte wurden redaktionell geprüft; alle Modellzahlen sind über das offene Repo reproduzierbar. Fehler bitte im <a href='https://github.com/blurbler2/wir-retten-kosova/issues'>Repo</a> melden.",
+    foot1:"Wetter: Open-Meteo/ERA5, 2018–2025, Prishtina/Kitka/Peja. Eigenes Modell v1.0.", foot2:"Methodik", foot3:"Quellenverzeichnis",
+    "sl-pv":"PV", "sl-wind":"Wind", "sl-import":"Importkapazität", "sl-battery":"Batterie", "sl-coal":"Kohle (verfügbar)", "sl-demand":"Nachfrage"
+  },
+  sq: {
+    eyebrow:"Kosova 2035 · Modeli i adekuacës", h1:"A mundet Kosova ta mbulojë dimrin pa qymyr?",
+    dek:"Tetë vjet moti historikë, orë për orë. Rregullo PV, erën, importin, baterinë dhe qymyrin dhe shih nëse mbahet standardi 3-orësh.",
+    hs1:"GWh kërkesë 2025", hs2:"MW ngarkesa maksimale 2025", hs3:"milion € import Jan–Okt 2026", hs4:"s’mund ta ngrohin shtëpinë",
+    cta1:"Ndërto skenarin", cta2:"Burimet", cta3:"Kodi burim",
+    h1t:"Çka ësht modeli i adekuacës?", h1b:"Ai kontrollon a e mbulojnë prodhimi, ruajtja dhe importi ngarkesën në çdo orë. „Adekuaca“ (resource adequacy) ësht termi teknik.",
+    h2t:"Tetë vjet moti?", h2b:"2018–2025, çdo orë: temperaturë, rrezatim diellor, erë. Janë 70.128 orë të simuluara, jo parashikim live.",
+    h3t:"Pse 3 orë?", h3b:"LOLE ≤ 3 h/vjet do me thënë: më së shumti tri orë në vjet ngarkesa mbetet pa mbulim. Âsht normë planifikimi, jo ligj i natyrës.",
+    h4t:"Prej nga numrat?", h4b:"Baza 2025: ERO, KOSTT, Ministria e Ekonomisë. Moti: Open-Meteo/ERA5. Supozimet haptas në repo.",
+    "ctx-eyebrow":"Gjendja · për 60 sekonda", "ctx-h2":"Në dhjetor 2026 rryma u ndërpre sipas orarit.",
+    "ctx-p1":"Kosova në 2025 konsumoi <b>6.944 GWh</b>, por prodhoi vetëm <b>5.298 GWh</b>. Pothuajse <b>90 %</b> e prodhimit erdhi nga termocentralet të vjetra me qymyrguri Kosova A dhe B. Pjesa tjetër erdhi nga importi: <b>1,96 TWh</b> me mesatare <b>121,56 €/MWh</b>.",
+    "ctx-p2":"Më 10 dhjetor 2026 KOSTT urdhëroi ndërprerje rrotulluese. Blloku B1 i Kosovës B ishte jashtë që nga prilli për shkak të projektit të filtrave të financuar prej BE-së; punimet u vonuan. Fuqia në dispozicion ra në rreth <b>635 MW</b>, ngarkesa ishte <b>1.370 MW</b> e më shumë. Vetëm në tetë ditët e para të dhjetorit importi kushtoi rreth <b>40 milion €</b>.",
+    "ctx-p3":"Kjo nuk ësht vetëm çështje moti. Âsht shuma e infrastrukturës së vjetër, mungesës së rezervës, linjave të bllokuara nga Serbia dhe një tregu që në dimër bëhet i shtrenjtë. Dashboardi tregon cila kombinim e prodhimit, ruajtjes dhe importit e mban standardin — dhe cila jo.",
+    "ctx-src":"Burimet: Raporti vjetor i ERO 2025; KOSTT/media 10.12.2026; OECD 2025; Ministria e Ekonomisë. Të plota më poshtë.",
+    cf1:"pjesa e qymyrit 2025", cf2:"import neto 2025", cf3:"në dispozicion dhjetor 2026", cf4:"të punësuar në sektorin e qymyrit",
+    "ctrl-h":"Rregullo të ardhmen", "ctrl-sub":"Gjashtë ndryshore. Çdo ndryshim përditëson të gjithë treguesit.",
+    "ctrl-hint":"<b>Qymyri</b> ësht fuqia efektive në dispozicion, jo kapaciteti nominal. <b>Importi</b> ësht kapaciteti ndërkufitar, jo garanci. <b>Bateria</b> 170 MW / 340 MWh.",
+    "st-label":"Gjendja e këtij skenari", md1:"viti më i keq", mk2:"Vjet ≤ 3 h", md2:"nga 8 vjet", md3:"energji e pambuluar", mk4:"Import neto ⌀", md4:"import minus eksport", mk5:"Të ripërtëritshme", md5:"pjesa e ngarkesës",
+    prog1:"Vjet që e mbajnë standardin", "chart-h":"Humbja e ngarkesës sipas vitit", "chart-p":"Çdo shtyllë ësht një vit. Gjelbër = standardi mbahet, blu = nuk mbahet. Vija e kuqe ësht standardi 3-orësh.",
+    "leg-ok":"Vit ≤ 3 h", "leg-bad":"Vit > 3 h", "leg-line":"Standardi 3 h",
+    "ins-h":"Çka do me thënë kjo?", "cmp-h":"Krahasimi me një shikim", cmp1:"Skenari", cmp2:"Vjet ≤ 3 h", cmp3:"Import neto",
+    "gl-h":"Shkurtesat, shkurt", "gl-sub":"Përkufizime të shkurtra.",
+    "src-h":"Burimet", "src-sub":"Çdo numër në tekst e ka burimin këtu. Gjendja: 10 dhjetor 2026.",
+    "ai-b":"Shënim për KI:", "ai-t":"Për këtë projekt u përdorën mjete KI për kërkim, kod dhe tekst. Përmbajtja u redaktua; të gjithë numrat e modelit ripërftohen prej repos publike. Gabimet lajmëroji në <a href='https://github.com/blurbler2/wir-retten-kosova/issues'>repo</a>.",
+    foot1:"Moti: Open-Meteo/ERA5, 2018–2025, Prishtina/Kitka/Peja. Model v1.0.", foot2:"Metodologjia", foot3:"Lista e burimeve",
+    "sl-pv":"PV", "sl-wind":"Era", "sl-import":"Kapaciteti importues", "sl-battery":"Bateria", "sl-coal":"Qymyri (në dispozicion)", "sl-demand":"Kërkesa"
+  }
+};
+
+const GLOSS = {
+  de: [
+    ["Adäquanz","Frage, ob Erzeugung, Speicher und Importe die Last in jeder Stunde decken (resource adequacy)."],
+    ["LOLE","Loss of Load Expectation: Stunden pro Jahr, in denen die Last nicht vollständig gedeckt ist. Standard: ≤ 3 h/a."],
+    ["EENS","Expected Energy Not Served: nicht gedeckte Energiemenge pro Jahr, in GWh."],
+    ["Lastabwurf","Kontrollierte Abschaltung von Verbrauchern, wenn Erzeugung, Speicher und Importe nicht reichen. Kein landesweiter Blackout."],
+    ["Importkapazität","Grenzüberschreitende Leitungsleistung, in GW. Sie ist Markt, keine garantierte Reserve."],
+    ["Kohle (verfügbar)","Effektiv betriebsbereite Leistung der Blöcke, nach Abzug von Ausfällen und Revisionsarbeiten."],
+    ["Batterie","170 MW / 340 MWh; 45 MW davon sind für die Sekundärregelung reserviert."],
+    ["Wetterjahr","Ein historisches Jahr mit stündlichen Wetterdaten, das als möglicher Verlauf durchgerechnet wird."]
+  ],
+  sq: [
+    ["Adekuaca","Pyetja a e mbulojnë prodhimi, ruajtja dhe importi ngarkesën në çdo orë (resource adequacy)."],
+    ["LOLE","Loss of Load Expectation: orë në vjet kur ngarkesa nuk mbulohet plotësisht. Standardi: ≤ 3 h/vjet."],
+    ["EENS","Expected Energy Not Served: energjia e pambuluar në vjet, në GWh."],
+    ["Shkarkimi i ngarkesës","Ndërprerje e kontrolluar e konsumatorëve kur prodhimi, ruajtja dhe importi nuk mjaftojnë. Nuk ësht blackout i tërë vendit."],
+    ["Kapaciteti importues","Fuqia e linjave ndërkufitare, në GW. Âsht treg, jo rezervë e garantuar."],
+    ["Qymyri (në dispozicion)","Fuqia efektive e blloqeve, pas zbritjes së avarive dhe remonteve."],
+    ["Bateria","170 MW / 340 MWh; 45 MW të rezervuara për rregullim sekondar."],
+    ["Vit moti","Një vit historik me të dhëna orare moti, i cili simulohet si një rrjedhë e mundshme."]
+  ]
+};
+
+const PRESETS = {
+  de: [
+    ["dezember","Dezember 2026","B1 offline, wenig Import",{pv:0.048,wind:0.137,import:0.6,battery:0,coal:0.665,demand:6.944}],
+    ["plan","Plan 2031","600 MW PV + 600 MW Wind",{pv:0.75,wind:0.65,import:1.2,battery:170,coal:0.56,demand:7.8}],
+    ["ohne","Ohne Kohle 2035","Mehr Import, mehr Speicher",{pv:0.75,wind:0.65,import:1.5,battery:170,coal:0,demand:7.8}],
+    ["max","Maximalausbau","Was physikalisch reicht",{pv:0.75,wind:0.65,import:1.5,battery:170,coal:0,demand:7.8}]
+  ],
+  sq: [
+    ["dezember","Dhjetor 2026","B1 jashtë, pak import",{pv:0.048,wind:0.137,import:0.6,battery:0,coal:0.665,demand:6.944}],
+    ["plan","Plani 2031","600 MW PV + 600 MW erë",{pv:0.75,wind:0.65,import:1.2,battery:170,coal:0.56,demand:7.8}],
+    ["ohne","Pa qymyr 2035","Më shumë import, më shumë ruajtje",{pv:0.75,wind:0.65,import:1.5,battery:170,coal:0,demand:7.8}],
+    ["max","Zgjerim maksimal","Çfarë mjafton fizikisht",{pv:0.75,wind:0.65,import:1.5,battery:170,coal:0,demand:7.8}]
+  ]
+};
+
+const CFG = [
+  {id:"pv", unit:"GW", fmt:v=>v.toFixed(3).replace(".",",")},
+  {id:"wind", unit:"GW", fmt:v=>v.toFixed(3).replace(".",",")},
+  {id:"import", unit:"GW", fmt:v=>v.toFixed(1).replace(".",",")},
+  {id:"battery", unit:"MW", fmt:v=>v.toFixed(0)},
+  {id:"coal", unit:"GW", fmt:v=>v.toFixed(3).replace(".",",")},
+  {id:"demand", unit:"TWh", fmt:v=>v.toFixed(3).replace(".",",")}
+];
+
+let data, state={}, lang="de";
+const $ = id => document.getElementById(id);
+
+function t(k){ return (I18N[lang] && I18N[lang][k]) || I18N.de[k] || k; }
+
+function applyLang(){
+  document.documentElement.lang = lang === "sq" ? "sq" : "de";
+  document.querySelectorAll("[data-i18n]").forEach(el=>{
+    const k=el.dataset.i18n; if(t(k)) el.innerHTML=t(k);
+  });
+  $("btn-de").classList.toggle("active",lang==="de");
+  $("btn-sq").classList.toggle("active",lang==="sq");
+  renderPresets();
+  renderSliders();
+  renderGlossary();
+  renderSources();
+  if(data) update();
+}
+
+function renderPresets(){
+  const box=$("presets"); box.innerHTML="";
+  for(const [id,title,sub,vals] of PRESETS[lang]){
+    const b=document.createElement("button"); b.type="button"; b.dataset.preset=id;
+    b.innerHTML=`<b>${title}</b><span>${sub}</span>`;
+    b.addEventListener("click",()=>applyPreset(id));
+    box.appendChild(b);
+  }
+  localStorage.setItem("kosova-lang",lang);
+}
+
+function renderSliders(){
+  const box=$("sliders"); box.innerHTML="";
+  for(const c of CFG){
+    const vals=data ? data.grid[c.id] : [];
+    const row=document.createElement("div"); row.className="row";
+    row.innerHTML=`<label>${t("sl-"+c.id)}<output id="out-${c.id}"></output></label>
+      <input type="range" id="in-${c.id}" min="0" max="${vals.length-1}" step="1">
+      <div class="scale"><span>${c.fmt(vals[0])} ${c.unit}</span><span>${c.fmt(vals[vals.length-1])} ${c.unit}</span></div>`;
+    box.appendChild(row);
+    const inp=row.querySelector("input");
+    inp.value=Math.max(0,vals.findIndex(v=>Math.abs(v-state[c.id])<1e-9));
+    inp.addEventListener("input",()=>{ state[c.id]=vals[+inp.value]; markPreset(); update(); });
+  }
+}
+
+function renderGlossary(){
+  const dl=$("gloss-body"); dl.innerHTML="";
+  for(const [dt,dd] of GLOSS[lang]) dl.innerHTML+=`<dt>${dt}</dt><dd>${dd}</dd>`;
+}
+
+function renderSources(){
+  const ol=$("source-list"); ol.innerHTML="";
+  for(const [label,url] of SOURCES) ol.innerHTML+=`<li><span>${label}</span> <a href="${url}" rel="noopener">↗</a></li>`;
+}
+
+fetch("data.json").then(r=>r.json()).then(d=>{
+  data=d;
+  for(const c of CFG) state[c.id]=d.grid[c.id][0];
+  lang=localStorage.getItem("kosova-lang")||"de";
+  applyLang();
+  applyPreset("dezember");
+});
+
+function setSlider(id,value){
+  const vals=data.grid[id]; let best=0;
+  vals.forEach((v,i)=>{ if(Math.abs(v-value)<Math.abs(vals[best]-value)) best=i; });
+  const inp=$("in-"+id); inp.value=best; state[id]=vals[best];
+}
+function applyPreset(id){
+  if(!data) return;
+  const p=PRESETS[lang].find(x=>x[0]===id) || PRESETS.de.find(x=>x[0]===id);
+  for(const [k,v] of Object.entries(p[3])) setSlider(k,v);
+  markPreset(id); update();
+}
+function markPreset(id){
+  document.querySelectorAll("[data-preset]").forEach(b=>b.classList.toggle("active",b.dataset.preset===id));
+}
+function same(a,b){ return Math.abs(a-b)<1e-9; }
+function findResult(pv,wind,imp,res,coal,dem){
+  return data.results.find(r=>same(r.pv,pv)&&same(r.wind,wind)&&same(r.import,imp)&&same(r.battery,res)&&same(r.coal,coal)&&same(r.demand,dem));
+}
+function current(){ return findResult(state.pv,state.wind,state.import,state.battery,state.coal,state.demand); }
+
+function update(){
+  for(const c of CFG){ const el=$("out-"+c.id); if(el) el.textContent=c.fmt(state[c.id])+" "+c.unit; }
+  const r=current(); if(!r) return;
+  const ok=r.years_ok===8;
+  $("status-title").textContent=ok
+    ? (lang==="de"?"Standard erfüllt: alle 8 Jahre.":"Standardi plotësohet: të 8 vjetët.")
+    : (lang==="de"?`Standard verfehlt: ${8-r.years_ok} von 8 Jahren.`:`Standardi nuk plotësohet: ${8-r.years_ok} nga 8 vjet.`);
+  $("status-sub").textContent=`PV ${state.pv} GW · Wind ${state.wind} GW · Import ${state.import} GW · Batterie ${state.battery} MW · Kohle ${state.coal} GW · ${state.demand} TWh`;
+  const badge=$("status-badge"); badge.textContent=ok?(lang==="de"?"robust":"i qëndrueshëm"):(lang==="de"?"Lücke":"Mangësi");
+  badge.className="badge"+(ok?"":" bad");
+
+  $("m-lole").querySelector(".v").textContent=r.lole_max.toFixed(0)+" h";
+  $("m-years").querySelector(".v").textContent=r.years_ok+"/8";
+  $("m-eens").querySelector(".v").textContent=r.eens_max.toFixed(1)+" GWh";
+  $("m-net").querySelector(".v").textContent=r.net_mean.toFixed(2)+" TWh";
+  $("m-res").querySelector(".v").textContent=r.res_mean.toFixed(1)+" %";
+  $("m-lole").classList.toggle("ok",r.lole_max<=3); $("m-lole").classList.toggle("bad",r.lole_max>3);
+  $("m-years").classList.toggle("ok",ok); $("m-years").classList.toggle("bad",!ok);
+
+  $("progress-label").textContent=r.years_ok+" / 8";
+  const bar=$("progress-bar"); bar.style.width=(r.years_ok/8*100)+"%"; bar.className=ok?"":"bad";
+
+  const worst=r.years.reduce((a,b)=>b.lole>a.lole?b:a,r.years[0]);
+  $("interpretation").innerHTML=ok
+    ? (lang==="de"
+      ? `Der Standard hält in allen 8 Jahren. Das schlechteste Jahr ist <b>${worst.year}</b> mit <b>${worst.lole.toFixed(0)} h</b>; die größte Lücke bleibt bei <b>${r.eens_max.toFixed(1)} GWh</b>.`
+      : `Standardi mbahet në të 8 vjetët. Viti më i keq ësht <b>${worst.year}</b> me <b>${worst.lole.toFixed(0)} h</b>; mangësia më e madhe ësht <b>${r.eens_max.toFixed(1)} GWh</b>.`)
+    : (lang==="de"
+      ? `Der Standard verfehlt in <b>${8-r.years_ok} von 8 Jahren</b>. Das schlechteste Jahr ist <b>${worst.year}</b> mit <b>${worst.lole.toFixed(0)} h</b>; es fehlen bis zu <b>${r.eens_max.toFixed(1)} GWh</b>.`
+      : `Standardi nuk mbahet në <b>${8-r.years_ok} nga 8 vjet</b>. Viti më i keq ësht <b>${worst.year}</b> me <b>${worst.lole.toFixed(0)} h</b>; mungojnë deri <b>${r.eens_max.toFixed(1)} GWh</b>.`);
+
+  let need=null;
+  const sib=data.results.filter(x=>same(x.pv,state.pv)&&same(x.wind,state.wind)&&same(x.battery,state.battery)&&same(x.coal,state.coal)&&same(x.demand,state.demand));
+  need=sib.filter(x=>x.years_ok===8).sort((a,b)=>a.import-b.import)[0];
+  if(ok){
+    $("recommendation").innerHTML=lang==="de"
+      ? `<b>Warum dieses Szenario?</b> Diese Kombination hält den Standard. Weniger Import oder Kohle würde in manchen Jahren brechen.`
+      : `<b>Pse ky skenar?</b> Kjo kombinim e mban standardin. Më pak import ose qymyr do ta prishte në disa vjet.`;
+  }else if(need){
+    $("recommendation").innerHTML=lang==="de"
+      ? `<b>Was fehlt?</b> Mit <b>${need.import} GW Import</b> statt ${state.import} GW hält dieses Szenario den Standard in allen 8 Jahren.`
+      : `<b>Çka mungon?</b> Me <b>${need.import} GW import</b> në vend të ${state.import} GW, ky skenar e mban standardin në të 8 vjetët.`;
+  }else{
+    $("recommendation").innerHTML=lang==="de"
+      ? `<b>Was fehlt?</b> Auch mit 1,5 GW Import bleibt eine Lücke. Mehr PV/Wind, mehr Speicher oder weniger Nachfrage nötig.`
+      : `<b>Çka mungon?</b> Edhe me 1,5 GW import mbetet mangësi. Duhen më shumë PV/erë, më shumë ruajtje ose më pak kërkesë.`;
+  }
+
+  const refs=PRESETS[lang].filter(p=>p[0]!=="dezember").map(p=>{
+    const v=p[3]; return [p[1],findResult(v.pv,v.wind,v.import,v.battery,v.coal,v.demand)];
+  }).filter(x=>x[1]&&x[1]!==r);
+  const rows=[[lang==="de"?"Dein Szenario":"Skenari yt",r],...refs];
+  $("compare-body").innerHTML=rows.map(([name,x],i)=>
+    `<tr class="${i===0?'sel':''}"><td>${name}</td><td>${x.lole_max.toFixed(0)} h</td><td>${x.years_ok}/8</td><td>${x.eens_max.toFixed(1)} GWh</td><td>${x.net_mean.toFixed(2)} TWh</td></tr>`).join("");
+
+  draw(r);
+}
+
+function draw(r){
+  const svg=$("chart"), W=820,H=300,pad={l:46,r:16,t:18,b:38};
+  svg.innerHTML="";
+  const maxY=Math.max(10,...r.years.map(y=>y.lole));
+  const x=i=>pad.l+(W-pad.l-pad.r)*i/(r.years.length-1);
+  const y=v=>pad.t+(H-pad.t-pad.b)*(1-v/maxY);
+  const ns="http://www.w3.org/2000/svg";
+  const add=(tag,attrs,text)=>{const e=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));if(text!=null)e.textContent=text;svg.appendChild(e);return e;};
+  for(let g=0;g<=4;g++){const val=maxY*g/4;add("line",{x1:pad.l,x2:W-pad.r,y1:y(val),y2:y(val),stroke:"#e9e1d3","stroke-width":1});add("text",{x:pad.l-8,y:y(val)+4,"text-anchor":"end","font-size":11,fill:"#6b7a81"},Math.round(val));}
+  add("line",{x1:pad.l,x2:W-pad.r,y1:y(3),y2:y(3),stroke:"#b23a3a","stroke-dasharray":"5 4","stroke-width":1.2});
+  add("text",{x:W-pad.r,y:y(3)-6,"text-anchor":"end","font-size":11,fill:"#b23a3a"},"3 h");
+  const worst=r.years.reduce((a,b)=>b.lole>a.lole?b:a,r.years[0]);
+  r.years.forEach((d,i)=>{
+    const bw=(W-pad.l-pad.r)/r.years.length*0.62;
+    const e=add("rect",{x:x(i)-bw/2,y:y(d.lole),width:bw,height:Math.max(1,y(0)-y(d.lole)),fill:d.lole<=3?"#2c7a4b":"#2f6f9f"});
+    if(d===worst){e.setAttribute("stroke","#f0a03c");e.setAttribute("stroke-width","2");}
+    const title=document.createElementNS(ns,"title"); title.textContent=`${d.year}: ${d.lole.toFixed(0)} h, EENS ${d.eens.toFixed(1)} GWh`; e.appendChild(title);
+    add("text",{x:x(i),y:H-14,"text-anchor":"middle","font-size":11,fill:"#6b7a81"},d.year);
+  });
+  add("text",{x:pad.l,y:12,"font-size":11,fill:"#6b7a81"},"h/a");
+}
+
+$("btn-de").addEventListener("click",()=>{lang="de";applyLang();});
+$("btn-sq").addEventListener("click",()=>{lang="sq";applyLang();});
+</script>
+</body>
+</html>

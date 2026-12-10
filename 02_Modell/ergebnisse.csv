@@ -1,0 +1,6 @@
+szenario,titel_de,titel_sq,Jahreslast (TWh),Spitzenlast (MW),LOLE (h),EENS (GWh),Kohle (TWh),Import (TWh),Export (TWh),Nettoimport (TWh),RES-Anteil (%),Abregelung (GWh),CO2 (Mt),lole_max,eens_max,years_ok,CAPEX jährlich (Mio. €),Brennstoff (Mio. €),Importe (Mio. €),CO2-Schattenpreis (Mio. €),Systemkosten (Mio. €/a)
+heute_2025,Heute: 2025,Sot: 2025,6.944,1624.0,0.0,0.0,4.659,1.696,0.0,1.696,8.483,0.0,4.892,0,0.0,8,15.2,163.1,206.2,391.3,775.8
+dezember_2026,Dezember 2026: B1 fällt aus,Dhjetor 2026: B1 jashtë,7.2,1683.871,486.75,52.31,5.298,1.3,0.0,1.3,7.626,0.0,5.563,544,66.381,0,15.2,185.4,158.1,445.0,803.7
+plan_2031,Plan 2031,Plani 2031,7.8,1824.194,0.0,0.0,4.023,1.413,0.236,1.177,33.399,3.569,4.224,0,0.0,8,104.1,140.8,171.8,337.9,754.5
+kohleausstieg_2035,Ohne Kohle 2035,Pa qymyr 2035,8.2,1917.742,826.75,157.573,0.0,4.409,0.283,4.126,47.958,34.496,0.001,947,198.534,0,164.5,0.0,535.9,0.1,700.5
+maximal,Maximalausbau,Zgjerim maksimal,8.2,1917.742,152.875,17.443,0.0,4.117,0.588,3.529,56.984,117.676,0.001,216,25.545,0,199.0,0.0,500.5,0.1,699.5

@@ -1,0 +1,17 @@
+[project]
+name = "wir-retten-kosova"
+version = "1.0.0"
+description = "Reproduzierbares Energie- und Adäquanzmodell für Kosova"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.26",
+  "pandas>=2.1",
+  "matplotlib>=3.8",
+  "PyYAML>=6.0",
+  "pytest>=8.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["02_Modell"]
+testpaths = ["tests"]
+addopts = "-q"
