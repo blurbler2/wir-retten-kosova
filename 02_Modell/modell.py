@@ -81,7 +81,7 @@ def main() -> None:
         "# Ergebnisse",
         "",
         f"Stündliche Simulation, Wetterjahre {YEARS[0]}–{YEARS[-1]} "
-        f"({len(YEARS)} Jahre, {len(YEARS) * 8760:,} Stunden). "
+        f"({len(YEARS)} Jahre, 70.128 Stunden). "
         "Modell v1.0, Datenstand Dezember 2026. Annahmen: `annahmen.yaml`.",
         "",
         "| Szenario | LOLE max (h) | Jahre ≤ 3 h | EENS max (GWh) | Nettoimport (TWh) | RES-Anteil (%) | CO₂ (Mt) | Systemkosten (Mio. €/a) |",

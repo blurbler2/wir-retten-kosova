@@ -48,7 +48,7 @@ ersten acht Dezembertagen kosteten Importe rund **40 Mio. €**.
 ## Warum das Projekt?
 
 Das österreichische Original fragt: Wie kommt ein reiches Land mit 292 TWh Endenergie und einem
-stabilen Netz bis 2040 auf null? Kosova ist der Gegenfall: **1,6 Millionen Menschen**, ein
+stabilen Netz bis 2040 auf null? Kosova ist der Gegenfall: **1,6 Millionen Menschen** [Q6], ein
 Stromsystem von der Größe eines österreichischen Bundeslands, ein einziges großes
 Erzeugungszentrum bei Obiliq und Grenzen, die politisch blockiert werden können.
 
@@ -56,7 +56,7 @@ Die Frage ist nicht „Wie dekarbonisieren wir in Ruhe bis 2050?“, sondern:
 
 1. **Wie hält das System den nächsten Winter?** Reserve, Brennstoff, Importkapazität, Lastmanagement.
 2. **Wie wird daraus kein Dauerprovisorium?** PV, Wind, Speicher, Netz, Wärmewende.
-3. **Wer zahlt, und wer verliert?** 3.297 bis 4.000 Beschäftigte im Kohlesektor, einkommensschwache
+3. **Wer zahlt, und wer verliert?** 3.297 bis 4.000 Beschäftigte im Kohlesektor [Q5][Q24], einkommensschwache
    Haushalte, Industrie im liberalisierten Markt.
 4. **Was heißt das elektrotechnisch?** Ein 1,6-GW-System mit 339-MW-Blöcken, niedriger Trägheit,
    hohen Verlusten und blockierten 400-kV-Leitungen ist kein kleines Österreich.
@@ -66,8 +66,8 @@ Die Frage ist nicht „Wie dekarbonisieren wir in Ruhe bis 2050?“, sondern:
 ### Geopolitisch
 
 Kosova ist nicht Teil der EU, aber Vertragspartei der **Energiegemeinschaft** und an den
-europäischen Strommarkt gekoppelt. Seit 2020 ist KOSTT eine eigenständige Regelzone innerhalb des
-Kosova-Albanien-Regelblocks. Die **400-kV-Leitungen nach Serbien** (Niš–Kosova B, Kruševac–Podujevo)
+europäischen Strommarkt gekoppelt. KOSTT ist eine eigenständige Regelzone innerhalb des
+Kosova-Albanien-Regelblocks [Q1]. Die **400-kV-Leitungen nach Serbien** (Niš–Kosova B, Kruševac–Podujevo)
 sind kommerziell nicht nutzbar: Serbiens Übertragungsnetzbetreiber EMS setzt keine
 Grenzkapazität fest. Die Energiegemeinschaft eröffnete das Verfahren **ECS-02/21**; die Frist
 **1. Juli 2026** verstrich ohne Umsetzung. Kosova erhöhte im Gegenzug die Kapazität mit Albanien
@@ -92,7 +92,7 @@ dem EU-Niveau. Der Tarif ist sozialpolitisch heikel: **40,2 %** der Menschen kö
 nicht angemessen warm halten, **49,4 %** hatten 2021 Zahlungsrückstände bei Versorgern. Eine
 reine Marktöffnung ohne zielgerichtete Hilfe würde die Ärmsten treffen, nicht die Industrie.
 
-Wachstum: BIP 2025 rund **12,4 Mrd. USD**, real **+3,6 %**, Inflation **3,9 %** (2026 zeitweise
+Wachstum: BIP 2025 rund **12,4 Mrd. USD** [Q20], real **+3,6 %**, Inflation **3,9 %** (2026 zeitweise
 über 7 %). Arbeitslosigkeit **10,9 %**, Jugendarbeitslosigkeit **19,5 %**, Erwerbsbeteiligung nur
 **49,2 %**. Die Energieintensität ist **3,6-mal** so hoch wie im EU-Schnitt. Strom ist also nicht
 nur ein Kostenfaktor, sondern ein Standortfaktor: Wer im liberalisierten Markt kauft, zahlt die
@@ -111,7 +111,7 @@ Stilllegung der nicht betriebenen A-Blöcke stehen noch aus.
 Gesundheit: Die WHO schätzt **1.150 Todesfälle pro Jahr** durch PM2,5 in Kosova, davon **758
 vermeidbar**. Prishtina und Obiliq gehören zu den belastetsten städtischen Räumen der Region.
 Dazu kommen Aschedeponien, Grundwasser, Flächenverbrauch und die Frage, was mit 3.297–4.000
-Beschäftigten passiert. Der **Just Transition Roadmap** (Juni 2026) setzt auf „jobs first“:
+Beschäftigten passiert [Q5][Q24]. Der **Just Transition Roadmap** (Juni 2026) setzt auf „jobs first“:
 Weiterbildung, neue Erzeugung, wirtschaftliche Diversifizierung in Obiliq und Fushë Kosova —
 aber ohne festes Kohle-Ausstiegsdatum.
 
@@ -163,15 +163,15 @@ Ergebnisse (Auszug, `02_Modell/ergebnisse.md`):
 | Szenario | LOLE max | Jahre ≤ 3 h | EENS max | Nettoimport | RES-Anteil | CO₂ |
 |---|---:|---:|---:|---:|---:|---:|
 | Heute 2025 | 0 h | 8/8 | 0 GWh | 1,70 TWh | 8,5 % | 4,89 Mt |
-| Dezember 2026 (B1 aus) | 544 h | 0/8 | 66,4 GWh | 1,30 TWh | 7,6 % | — |
-| Plan 2031 | 0 h | 8/8 | 0 GWh | 1,18 TWh | 33,4 % | — |
+| Dezember 2026 (B1 aus) | 401 h | 0/8 | 40,9 GWh | 1,14 TWh | 8,5 % | — |
+| Plan 2031 | 2 h | 8/8 | 0,1 GWh | 1,26 TWh | 33,4 % | — |
 | Ohne Kohle 2035 | 947 h | 0/8 | 198,5 GWh | 4,13 TWh | 48,0 % | — |
-| Maximalausbau | 216 h | 0/8 | 25,5 GWh | 3,53 TWh | 57,0 % | — |
+| Maximalausbau | 229 h | 0/8 | 26,7 GWh | 4,26 TWh | 48,0 % | — |
 
 **Lesart:** Der 3-h-Standard ist ein Planungsrichtwert, kein Naturgesetz. „Ohne Kohle 2035“
 scheitert im Modell nicht am Jahresmittel, sondern an der Winterwoche: 1,2 GW Import, 340 MW
 Batterie und 500 MW Reserve reichen nicht, wenn PV und Wind gleichzeitig schwach sind. Der
-Maximalausbau mit 1,5 GW Import reduziert die Lücke auf 216 h, schließt sie aber nicht. Das ist
+Maximalausbau mit 1,5 GW Import reduziert die Lücke auf 229 h, schließt sie aber nicht. Das ist
 die zentrale Aussage: **Kosova kann nicht gleichzeitig aus der Kohle aussteigen und die
 Importabhängigkeit senken, ohne mehr gesicherte Leistung, mehr Speicher oder mehr regionale
 Kooperation.**
@@ -179,8 +179,6 @@ Kooperation.**
 ## Verzeichnis
 
 ```
-00_Grundlagen/              (in Arbeit) Energiebegriff, Netz, Recht
-01_Diagnose/                (in Arbeit) Lagebild, Geopolitik, Wirtschaft, Ökologie, Elektrotechnik
 02_Modell/
   stundensimulation.py      Stundenmodell, Dispatch, Metriken
   modell.py                 Szenarien, Kosten, ergebnisse.md/.csv
@@ -188,8 +186,17 @@ Kooperation.**
   annahmen.yaml             einzige Quelle für Szenarien und Kosten
   data/wetter_2018_2025.csv.gz  Open-Meteo/ERA5, 3 Standorte
 03_Dashboard/               statisches GitHub-Pages-Dashboard (DE/SQ)
-04_Dokumente/de/            deutsche Langfassung
-04_Dokumente/sq/            albanische Langfassung
+04_Dokumente/
+  README.md                 Inhaltsverzeichnis DE/SQ
+  de/01_Lagebild.md         Daten, Chronologie Dezember 2026
+  de/02_Geopolitik.md       Energiegemeinschaft, Serbien, Gas, Albanien
+  de/03_Wirtschaft.md       Importe, Tarife, Energiearmut, CBAM
+  de/04_Oekologie.md        CO₂, Luft, Gesundheit, Just Transition
+  de/05_Elektrotechnik.md   Frequenz, N-1, Netz, Verluste, Schutz
+  de/06_Infrastruktur.md    Kraftwerke, Leitungen, Speicher, Projekte
+  de/07_Szenarien-und-Massnahmen.md  Modell und Maßnahmen
+  de/08_Quellen.md          vollständige Quellenliste [Q1]–[Q31]
+  sq/                       dieselben Kapitel auf Shqip
 tests/                      Kalibrierung, Energiebilanz, Szenarien
 .github/workflows/          CI und GitHub Pages
 ```

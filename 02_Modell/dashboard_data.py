@@ -18,12 +18,12 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "03_Dashboard" / "data.json"
 YEARS = list(range(2018, 2026))
 GRID = {
-    "pv": [0.048, 0.40, 0.75],
-    "wind": [0.137, 0.40, 0.65],
+    "pv": [0.048, 0.40, 0.75, 1.20],
+    "wind": [0.137, 0.40, 0.65, 1.00],
     "import": [0.6, 1.2, 1.5],
-    "battery": [0.0, 170.0],
+    "battery": [0.0, 170.0, 340.0],
     "coal": [0.0, 0.56, 0.665, 0.945],
-    "demand": [6.944, 7.8],
+    "demand": [6.944, 7.8, 8.2],
 }
 
 
@@ -45,7 +45,8 @@ def main() -> None:
                                 pv_gw=pv, wind_gw=wind, import_gw=imp,
                                 battery_mw=bat, coal_gw=coal,
                                 coal_min_gw=0.0 if coal == 0 else 0.20,
-                                reserve_gw=0.30 if coal == 0 else 0.0,
+                                reserve_gw=0.50 if coal == 0 else 0.0,
+                                hydro_twh=0.26 if coal == 0 else 0.24,
                                 demand_twh=demand,
                             )
                             m = sim.simulate(piv, YEARS, p)

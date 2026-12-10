@@ -48,7 +48,7 @@ importi kushtoi rreth **40 milionë €**.
 ## Pse ky projekt?
 
 Origjinali austriak pyet: si arrin një vend i pasur me 292 TWh energji finale dhe një rrjet të
-qëndrueshëm në zero deri në 2040? Kosova është rasti i kundërt: **1,6 milionë banorë**, një sistem
+qëndrueshëm në zero deri në 2040? Kosova është rasti i kundërt: **1,6 milionë banorë** [Q6], një sistem
 sa një land austriak, një qendër e vetme prodhimi pranë Obiliqit dhe kufij që mund të bllokohen
 politikisht.
 
@@ -57,7 +57,7 @@ Pyetja nuk është „si e dekarbonizojmë me qetësi deri në 2050“, por:
 1. **Si e kalon sistemi dimrin e ardhshëm?** Rezervë, karburant, kapacitet importi, menaxhim i
    ngarkesës.
 2. **Si nuk bëhet zgjidhje e përkohshme e përhershme?** PV, erë, ruajtje, rrjet, ngrohje.
-3. **Kush paguan dhe kush humb?** 3.297–4.000 të punësuar në sektorin e qymyrit, familjet me të
+3. **Kush paguan dhe kush humb?** 3.297–4.000 të punësuar në sektorin e qymyrit [Q5][Q24], familjet me të
    ardhura të ulëta, industria në tregun e liberalizuar.
 4. **Çfarë do të thotë teknikisht?** Një sistem 1,6 GW me blloqe 339 MW, inerci të ulët, humbje
    të larta dhe linja 400 kV të bllokuara nuk është „Austria e vogël“.
@@ -67,8 +67,8 @@ Pyetja nuk është „si e dekarbonizojmë me qetësi deri në 2050“, por:
 ### Gjeopolitika
 
 Kosova nuk është anëtare e BE-së, por është palë e **Traktatit të Komunitetit të Energjisë** dhe
-e lidhur me tregun evropian të energjisë. Që nga 2020, KOSTT është zonë rregullatore e pavarur
-brenda bllokut Kosovë–Shqipëri. **Linjat 400 kV drejt Serbisë** (Niš–Kosova B, Kruševac–Podujevo)
+e lidhur me tregun evropian të energjisë. KOSTT është zonë rregullatore e pavarur
+brenda bllokut Kosovë–Shqipëri [Q1]. **Linjat 400 kV drejt Serbisë** (Niš–Kosova B, Kruševac–Podujevo)
 nuk përdoren komercialisht: operatori serb EMS nuk përcakton kapacitet kufitar. Komuniteti i
 Energjisë hapi rastin **ECS-02/21**; afati **1 korrik 2026** kaloi pa zbatim. Kosova, nga ana
 tjetër, rriti kapacitetin me Shqipërinë me 150 MW dhe me Maqedoninë e Veriut e Malin e Zi me
@@ -92,7 +92,7 @@ nivelin e BE-së. Tarifa është çështje sociale: **40,2 %** nuk mund ta ngroh
 kishin vonesa në pagesa në 2021. Një hapje e plotë e tregut pa ndihmë të synuar do të godiste më
 shumë të varfrit, jo industrinë.
 
-Rritja: BPV 2025 rreth **12,4 miliardë USD**, rritje reale **+3,6 %**, inflacion **3,9 %** (në 2026
+Rritja: BPV 2025 rreth **12,4 miliardë USD** [Q20], rritje reale **+3,6 %**, inflacion **3,9 %** (në 2026
 mbi 7 %). Papunësia **10,9 %**, papunësia rinore **19,5 %**, pjesëmarrja në fuqinë punëtore vetëm
 **49,2 %**. Intensiteti energjetik është **3,6 herë** më i lartë se mesatarja e BE-së. Rryma nuk
 është vetëm kosto, është faktor konkurrence: kush blen në tregun e lirë, e paguan drejtpërdrejt
@@ -162,15 +162,15 @@ Rezultatet (shkurt, `02_Modell/ergebnisse.md`):
 | Skenari | LOLE max | Vjet ≤ 3 h | EENS max | Import neto | Pjesa RES | CO₂ |
 |---|---:|---:|---:|---:|---:|---:|
 | Sot 2025 | 0 h | 8/8 | 0 GWh | 1,70 TWh | 8,5 % | 4,89 Mt |
-| Dhjetor 2026 (B1 jashtë) | 544 h | 0/8 | 66,4 GWh | 1,30 TWh | 7,6 % | — |
-| Plani 2031 | 0 h | 8/8 | 0 GWh | 1,18 TWh | 33,4 % | — |
+| Dhjetor 2026 (B1 jashtë) | 401 h | 0/8 | 40,9 GWh | 1,14 TWh | 8,5 % | — |
+| Plani 2031 | 2 h | 8/8 | 0,1 GWh | 1,26 TWh | 33,4 % | — |
 | Pa qymyr 2035 | 947 h | 0/8 | 198,5 GWh | 4,13 TWh | 48,0 % | — |
-| Zgjerim maksimal | 216 h | 0/8 | 25,5 GWh | 3,53 TWh | 57,0 % | — |
+| Zgjerim maksimal | 229 h | 0/8 | 26,7 GWh | 4,26 TWh | 48,0 % | — |
 
 **Leximi:** standardi 3-orësh është normë planifikimi, jo ligj i natyrës. „Pa qymyr 2035“ nuk
 dështon për shkak të mesatares vjetore, por për shkak të javës së dimrit: 1,2 GW import, 340 MW
 bateri dhe 500 MW rezervë nuk mjaftojnë kur PV dhe era janë të dobëta në të njëjtën kohë.
-Zgjerimi maksimal me 1,5 GW import e zvogëlon mangësinë në 216 h, por nuk e mbyll. Mesazhi
+Zgjerimi maksimal me 1,5 GW import e zvogëlon mangësinë në 229 h, por nuk e mbyll. Mesazhi
 kryesor: **Kosova nuk mund të dalë nga qymyri dhe të ulë varësinë nga importi pa më shumë fuqi të
 sigurt, më shumë ruajtje ose më shumë bashkëpunim rajonal.**
 

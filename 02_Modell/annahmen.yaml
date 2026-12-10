@@ -42,10 +42,10 @@ szenarien:
     import_gw: 0.6
     battery_mw: 0
     coal_gw: 0.665
-    coal_min_gw: 0.25
-    reserve_gw: 0.15
-    hydro_twh: 0.20
-    demand_twh: 7.2
+    coal_min_gw: 0.20
+    reserve_gw: 0.0
+    hydro_twh: 0.24
+    demand_twh: 6.944
 
   plan_2031:
     titel_de: "Plan 2031"
@@ -54,9 +54,9 @@ szenarien:
     wind_gw: 0.65
     import_gw: 1.2
     battery_mw: 170
-    coal_gw: 0.58
+    coal_gw: 0.56
     coal_min_gw: 0.20
-    reserve_gw: 0.30
+    reserve_gw: 0.0
     hydro_twh: 0.24
     demand_twh: 7.8
 
@@ -76,8 +76,8 @@ szenarien:
   maximal:
     titel_de: "Maximalausbau"
     titel_sq: "Zgjerim maksimal"
-    pv_gw: 1.5
-    wind_gw: 1.2
+    pv_gw: 1.2
+    wind_gw: 1.0
     import_gw: 1.5
     battery_mw: 340
     coal_gw: 0.0
