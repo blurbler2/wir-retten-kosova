@@ -157,7 +157,8 @@ dhe importi e mbulojnë ngarkesën në çdo orë.
 - **Import/eksport:** kapacitet kufitar, pa optimizim çmimesh.
 - **Rezerva:** demand response / emergjencë, vetëm në mungesë.
 
-Rezultatet (shkurt, `02_Modell/ergebnisse.md`):
+Rezultatet (shkurt, `02_Modell/ergebnisse.md`). Skenarët janë supozime të modelit;
+„Plani 2031“ nuk është vendim qeverie:
 
 | Skenari | LOLE max | Vjet ≤ 3 h | EENS max | Import neto | Pjesa RES | CO₂ |
 |---|---:|---:|---:|---:|---:|---:|

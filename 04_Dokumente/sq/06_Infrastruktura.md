@@ -5,7 +5,25 @@ termocentralet, rrjeti i transmetimit dhe shpërndarja. Infrastruktura nuk mungo
 kuptimin absolut; është **e vjetër, e nëndimensionuar dhe politikisht e bllokuar**.
 Lista më poshtë është baza për çdo vendim riparimi dhe zgjerimi [Q1][Q2][Q3].
 
-## 1. Prodhimi
+## 0. Përmbledhje
+
+```mermaid
+flowchart LR
+  A["Kosova A<br/>365 MW real"] --> T["Rrjeti i transmetimit<br/>400/220/110 kV"]
+  B["Kosova B<br/>580 MW real"] --> T
+  H["Hidro<br/>136 MW"] --> T
+  W["Erë<br/>137 MW"] --> T
+  S["Diell<br/>~48 MW"] --> D["Shpërndarja<br/>KEDS"]
+  T --> D
+  T <--> AL["Shqipëria 400 kV"]
+  T <--> MK["Maqedonia e Veriut 400 kV"]
+  T <--> ME["Mali i Zi 400 kV"]
+  T -. bllokuar .-> RS["Serbia 400 kV"]
+  BAT["Bateria<br/>170 MW"] --> D
+  D --> L["Ngarkesa<br/>1.624 MW maksimum"]
+```
+
+
 
 ### Qymyri
 

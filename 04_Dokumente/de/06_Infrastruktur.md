@@ -6,7 +6,25 @@ Kraftwerke und das Übertragungsnetz bis zur Verteilung. Die Infrastruktur ist n
 politisch blockiert**. Die Liste unten ist die Grundlage für jede Sanierungs- und
 Ausbauentscheidung [Q1][Q2][Q3].
 
-## 1. Erzeugung
+## 0. Überblick
+
+```mermaid
+flowchart LR
+  A["Kosova A<br/>365 MW real"] --> T["Übertragungsnetz<br/>400/220/110 kV"]
+  B["Kosova B<br/>580 MW real"] --> T
+  H["Hydro<br/>136 MW"] --> T
+  W["Wind<br/>137 MW"] --> T
+  S["Solar<br/>~48 MW"] --> D["Verteilnetz<br/>KEDS"]
+  T --> D
+  T <--> AL["Albanien 400 kV"]
+  T <--> MK["Nordmazedonien 400 kV"]
+  T <--> ME["Montenegro 400 kV"]
+  T -. blockiert .-> RS["Serbien 400 kV"]
+  BAT["Batterie<br/>170 MW"] --> D
+  D --> L["Last<br/>1.624 MW Spitze"]
+```
+
+
 
 ### Kohle
 

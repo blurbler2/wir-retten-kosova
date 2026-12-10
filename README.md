@@ -158,7 +158,8 @@ Erzeugung, Speicher und Importe die Last in jeder Stunde decken.
 - **Import/Export:** Grenzkapazität, keine Preisoptimierung.
 - **Reserve:** Demand Response / Notstrom, nur bei Knappheit.
 
-Ergebnisse (Auszug, `02_Modell/ergebnisse.md`):
+Ergebnisse (Auszug, `02_Modell/ergebnisse.md`). Die Szenarien sind eigene Modellsetzungen;
+„Plan 2031“ ist kein Regierungsbeschluss:
 
 | Szenario | LOLE max | Jahre ≤ 3 h | EENS max | Nettoimport | RES-Anteil | CO₂ |
 |---|---:|---:|---:|---:|---:|---:|

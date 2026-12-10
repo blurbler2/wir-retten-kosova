@@ -1,7 +1,7 @@
 # 01 — Gjendja: Si erdhi Kosova në dhjetorin 2026
 
 **Mesazhi kryesor:** Kosova nuk ka problem prodhimi në mesatare vjetore, por ka problem
-fuqie dhe disponueshmërie në dimër. Në 2025, 5.298 GWh prodhim vendas mbuluan një
+fuqie dhe disponueshmërie në dimër. Në 2025, 5.298 GWh prodhim vendas mbuloi një
 kërkesë prej 6.944 GWh; u importuan 1,96 TWh. Në dhjetor 2026, me B1 jashtë, humbi
 pothuajse një e treta e prodhimit vendas, ndërsa ngarkesa arriti 1.370 MW e më shumë.
 Pasoja: ndërprerje rrotulluese dhe importe prej rreth 40 mln € në tetë ditë
@@ -29,7 +29,7 @@ Pasoja: ndërprerje rrotulluese dhe importe prej rreth 40 mln € në tetë dit�
 
 Numri që shpjegon gjithçka nuk është në bilancin vjetor: **1.624 MW maksimum kundrejt
 1.249 MW kapacitet operativ**. Edhe pa avari mungojnë 375 MW fuqi e sigurt. Nëse del
-një bllok 339 MW, mungojnë 714 MW. Kjo është shkalla që duhet importuar ose shkarkuar.
+një bllok 339 MW, mungojnë 714 MW. Kjo është shkalla që duhet të importohet ose të shkarkohet.
 
 ## 2. Parku i prodhimit
 

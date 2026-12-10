@@ -38,7 +38,9 @@ prüft Physik und Größenordnungen, nicht die Netzsicherheit im Einzelfall.
 
 Die Kohleleistung ist **effektiv verfügbar**, nicht Nennleistung. „Heute“ mit 0,56 GW
 bildet die realen Ausfälle und die Alterung ab; „Dezember 2026“ mit 0,665 GW bildet
-A3/A4/A5/B2 ohne B1 ab.
+A3/A4/A5/B2 ohne B1 ab und begrenzt den Import auf 0,6 GW. Das ist ein Stressfall,
+keine Ist-Bilanz. Die Szenarien sind Modellsetzungen, keine offiziellen Prognosen;
+„Plan 2031“ ist kein Regierungsbeschluss.
 
 ## 3. Ergebnisse
 

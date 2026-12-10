@@ -35,7 +35,9 @@ fizikën dhe rendet e madhësisë, jo sigurinë e rrjetit në çdo rast.
 | Zgjerim maksimal | 1,2 GW | 1,0 GW | 1,5 GW | 340 MW | 0 | 8,2 TWh |
 
 Fuqia e qymyrit është **efektive**, jo nominale. „Sot“ me 0,56 GW pasqyron avaritë dhe
-vjetërsinë; „Dhjetor 2026“ me 0,665 GW pasqyron A3/A4/A5/B2 pa B1.
+vjetërsinë; „Dhjetor 2026“ me 0,665 GW pasqyron A3/A4/A5/B2 pa B1 dhe e kufizon importin
+në 0,6 GW. Ky është skenar stresi, jo bilanc real. Skenarët janë supozime modeli, jo
+parashikime zyrtare; „Plani 2031“ nuk është vendim qeverie.
 
 ## 3. Rezultatet
 
