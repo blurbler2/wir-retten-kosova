@@ -141,6 +141,15 @@ Pika të tjera teknike:
 - **Transiti:** 2.370 GWh (28 % e kërkesës) kaluan në transit në 2025. Rrjeti nuk shërben vetëm
   vendin; është korridor rajonal.
 
+## Çfarë mund të bësh vetë
+
+Nëse ke shtëpi në Kosovë, radha është më e rëndësishme se teknologjia:
+**zarf → ngrohje → PV → bateri/backup → komunitet.** Versioni i gjatë me kosto, grante,
+net billing dhe gabimet tipike është në
+[`04_Dokumente/sq/09_Kontributi-personal.md`](04_Dokumente/sq/09_Kontributi-personal.md).
+Shkurt: së pari izolo dhe ngroh efikasisht, pastaj 3–7 kWp PV për vetëkonsum, bateri
+vetëm për backup, pa e zmadhuar shitjen.
+
 ## Modeli
 
 `02_Modell/` përmban një model orar adekuace për **8 vjet moti (2018–2025)** dhe **70.128 orë**.
@@ -186,7 +195,7 @@ sigurt, më shumë ruajtje ose më shumë bashkëpunim rajonal.**
   data/wetter_2018_2025.csv.gz  Open-Meteo/ERA5, 3 lokacione
 03_Dashboard/               dashboard statik GitHub Pages (DE/SQ)
 04_Dokumente/de/            versioni i gjatë gjermanisht
-04_Dokumente/sq/            versioni i gjatë shqip
+04_Dokumente/sq/            versioni i gjatë shqip (01–09)
 tests/                      kalibrim, bilanc energjie, skenarë
 .github/workflows/          CI dhe GitHub Pages
 ```

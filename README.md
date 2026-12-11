@@ -142,6 +142,15 @@ Weitere technische Punkte:
 - **Transit:** 2.370 GWh (28 % der Nachfrage) flossen 2025 im Transit durch Kosova. Das Netz ist
   also nicht nur für das eigene Land da; es ist regionaler Korridor.
 
+## Was du persönlich tun kannst
+
+Wenn du ein Haus in Kosova hast, ist die Reihenfolge wichtiger als die Technik:
+**Hülle → Heizung → PV → Batterie/Backup → Gemeinschaft.** Die Langfassung mit Kosten,
+Förderungen, Net-Billing und typischen Fehlern steht in
+[`04_Dokumente/de/09_Persoenlicher-Beitrag.md`](04_Dokumente/de/09_Persoenlicher-Beitrag.md).
+Kurz: erst dämmen und effizient heizen, dann 3–7 kWp PV für den Eigenverbrauch, Batterie
+nur für Backup, keine überdimensionierte Einspeisung.
+
 ## Das Modell
 
 `02_Modell/` enthält ein stündliches Adäquanzmodell über **8 Wetterjahre (2018–2025)** und
@@ -197,6 +206,7 @@ Kooperation.**
   de/06_Infrastruktur.md    Kraftwerke, Leitungen, Speicher, Projekte
   de/07_Szenarien-und-Massnahmen.md  Modell und Maßnahmen
   de/08_Quellen.md          vollständige Quellenliste [Q1]–[Q31]
+  de/09_Persoenlicher-Beitrag.md  Haus, PV, Heizung, Backup, Reihenfolge
   sq/                       dieselben Kapitel auf Shqip
 tests/                      Kalibrierung, Energiebilanz, Szenarien
 .github/workflows/          CI und GitHub Pages

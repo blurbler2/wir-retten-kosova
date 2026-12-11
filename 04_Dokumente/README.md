@@ -16,6 +16,7 @@ Versioni i gjatë është paralelisht në gjermanisht dhe shqip. Çdo numër ka 
 | 06 | [Infrastruktur](de/06_Infrastruktur.md) | [Infrastruktura](sq/06_Infrastruktura.md) |
 | 07 | [Szenarien und Maßnahmen](de/07_Szenarien-und-Massnahmen.md) | [Skenarët dhe masat](sq/07_Skenaret-dhe-masat.md) |
 | 08 | [Quellen](de/08_Quellen.md) | [Burimet](sq/08_Burimet.md) |
+| 09 | [Persönlicher Beitrag](de/09_Persoenlicher-Beitrag.md) | [Kontributi personal](sq/09_Kontributi-personal.md) |
 
 **Kurzfassung:** [README.md](../README.md) · [README.sq.md](../README.sq.md)
 **Dashboard:** <https://blurbler2.github.io/wir-retten-kosova/>
