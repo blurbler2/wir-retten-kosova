@@ -165,6 +165,51 @@ bateri/backup → komunitet.** Kjo ul faturën, importin e dimrit dhe rrezikun e
 shkarkimit. Nga ndjenja e pafuqisë bëhet kontribut konkret — dhe shtëpia jote bëhet
 shembull i dukshëm.
 
+## 10. Rast konkret: 120 m² në Gjakovë, 6.000 kWh, 10.000 €
+
+**Supozimet:** 6.000 kWh konsum total, prej tyre rreth 3.000 kWh ngrohje, 900 kWh ujë i
+ngrohtë dhe 2.100 kWh të tjera. Çati Lindje–Perëndim, pjerrësi 32°, Gjakovë 2025. Nga
+Open-Meteo/ERA5, me Performance Ratio 0,75, del rreth **1.100 kWh/kWp** (Lindje–Perëndim)
+kundrejt 1.250 kWh/kWp për jug. Tarifa 8,17 cent/kWh, shitja 3 cent/kWh [Q1][P2].
+
+| Zëri | Investimi | Granti | Neto | Efekti |
+|---|---:|---:|---:|---|
+| Izolim papafinge + mbyllje | 2.500–3.500 € | KEEF/komuna | 2.500–3.500 € | 10–20 % më pak ngrohje |
+| Multi-split pompë (ajër-ajër) | 3.000–4.500 € | 40 % deri 400 € (2024) | 2.600–4.100 € | COP 3–4 në vend të 1 |
+| 5 kWp PV, Lindje–Perëndim | 3.600–4.400 € | 250 €/kW, max. 1.250 € | 2.350–3.150 € | ~5.500 kWh/vit |
+| Elektrikë, matës, monitorim | 500–800 € | — | 500–800 € | matje, siguri |
+| **Shuma** | | | **7.950–11.550 €** | **hyn në 10.000 € me prioritizim** |
+
+**Prioriteti me 10.000 €:** papafingo + multi-split + 5 kWp PV + elektrikë. Pa bateri në
+këtë raund; inverter hibrid “battery-ready”.
+
+**Kursimi (konservator):**
+
+- PV: 5.500 kWh, 65 % vetëkonsum = 3.575 kWh × 8,17 cent = **292 €/vit**; 1.925 kWh
+  shitje × 3 cent = **58 €/vit**; gjithsej **~350 €/vit**.
+- Pompë: 3.000 kWh ngrohje / COP 3 = 1.000 kWh; kursim 2.000 kWh = **~163 €/vit**.
+- Izolim: 10–20 % nga 3.000 kWh = 300–600 kWh = **25–49 €/vit**.
+- **Shuma: ~540–560 €/vit** me 8,17 cent/kWh.
+
+Kthimi i paketës është **~18 vjet** — financiarisht jo spektakolar. Vetëm PV: 2.750 € /
+350 € ≈ **8 vjet**. Pompa dhe izolimi janë komfort, shëndet dhe rezistencë dimri;
+paguhen më shpejt nëse tarifat rriten ose nëse ngrohja është realisht 6.000 kWh, jo 3.000.
+**Nëse 6.000 kWh është vetëm rryma shtëpiake pa ngrohje, pompa është leva më e madhe dhe
+kursimi është shumë më i lartë.**
+
+**Çfarë do të kontrolloja së pari në Gjakovë:**
+
+1. **Ngrohja qendrore:** Gjakova ka rrjet biomasë (15 MW_th, 20,2 GWh_th 2024/25) [Q1].
+   Nëse shtëpia është e arritshme, lidhja mund të jetë më e lirë dhe më e sigurt se pompa.
+2. **Statika dhe ndarja Lindje–Perëndim:** 2,5 + 2,5 kWp ose 3 + 3 kWp; dy MPPT; hije.
+3. **Matësi/lidhja:** kufiri 7 kWp, KEDS, ERO; 60–120 ditë [P1][P2][P6].
+4. **Granti:** thirrja aktuale në e-Kosova/KEEF; tarifat 2024 janë orientim, jo garanci.
+
+**Ndarje alternative, nëse do së pari faturën më të ulët:** 6 kWp PV (~6.600 kWh/vit,
+neto ~3.100–3.800 € pas grantit) + papafingo; pompa më vonë. PV kthehet në **7–9 vjet**,
+por lë ngarkesën e dimrit dhe varësinë e ngrohjes. Për „ta shpëtojmë Kosovën“ varianti i
+parë është më i mirë; për „paratë të kthehen“ i dyti.
+
 ## Burime personale
 
 **[P1] KEDS, Prosumer Information Center.** Statusi i prosumerit, lidhja 0,4 kV,

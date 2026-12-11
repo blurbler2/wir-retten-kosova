@@ -174,6 +174,58 @@ Heizung → PV → Batterie/Backup → Gemeinschaft.** Das senkt deine Rechnung,
 Winterimport und die Lastabwurfgefahr. Es macht aus einem Ohnmachtsgefühl einen
 konkreten Beitrag — und aus deinem Haus ein sichtbares Beispiel.
 
+## 10. Fallbeispiel: 120 m² in Gjakova, 6.000 kWh, 10.000 €
+
+**Annahmen:** 6.000 kWh Gesamtverbrauch, davon rund 3.000 kWh Heizung, 900 kWh
+Warmwasser und 2.100 kWh Sonstiges. Ost-West-Dach, 32° Neigung, Gjakova 2025. Aus
+Open-Meteo/ERA5 ergibt das mit Performance Ratio 0,75 etwa **1.100 kWh/kWp** (Ost-West)
+statt 1.250 kWh/kWp für Süd. Tarif 8,17 ct/kWh, Einspeisung 3 ct/kWh [Q1][P2].
+
+| Position | Investition | Förderung | Netto | Wirkung |
+|---|---:|---:|---:|---|
+| Dachboden dämmen + abdichten | 2.500–3.500 € | KEEF/Gemeinde prüfen | 2.500–3.500 € | 10–20 % weniger Heizlast |
+| Multi-Split-Wärmepumpe (Luft-Luft) | 3.000–4.500 € | 40 % bis 400 € (2024) | 2.600–4.100 € | COP 3–4 statt 1 |
+| 5 kWp PV, Ost-West | 3.600–4.400 € | 250 €/kW, max. 1.250 € | 2.350–3.150 € | ~5.500 kWh/Jahr |
+| Elektrik, Zähler, Monitoring | 500–800 € | — | 500–800 € | Messung, Sicherheit |
+| **Summe** | | | **7.950–11.550 €** | **passt mit Priorisierung in 10.000 €** |
+
+**Priorisierung bei 10.000 €:** Dachboden + Multi-Split + 5 kWp PV + Elektrik. Keine
+Batterie in dieser Runde; Hybrid-Wechselrichter battery-ready wählen.
+
+**Ersparnis (konservativ):**
+
+- PV: 5.500 kWh, 65 % Eigenverbrauch = 3.575 kWh × 8,17 ct = **292 €/Jahr**;
+  1.925 kWh Einspeisung × 3 ct = **58 €/Jahr**; zusammen **~350 €/Jahr**.
+- Wärmepumpe: 3.000 kWh Heizung / COP 3 = 1.000 kWh; Ersparnis 2.000 kWh =
+  **~163 €/Jahr**.
+- Dämmung: 10–20 % von 3.000 kWh = 300–600 kWh = **25–49 €/Jahr**.
+- **Summe: ~540–560 €/Jahr** bei 8,17 ct/kWh.
+
+Die Amortisation des Gesamtpakets liegt damit bei **~18 Jahren** — finanziell allein
+kein Burner. PV allein: 2.750 € / 350 € ≈ **8 Jahre**. Wärmepumpe und Dämmung sind
+Komfort, Gesundheit und Winterresilienz; sie rechnen sich erst bei höheren Tarifen oder
+wenn die Heizung tatsächlich 6.000 kWh statt 3.000 kWh verbraucht. **Wenn deine 6.000
+kWh nur der Haushaltsstrom ohne Heizung sind, ist die Wärmepumpe der größte Hebel und
+die Ersparnis deutlich höher.**
+
+**Was ich in Gjakova zuerst prüfen würde:**
+
+1. **District Heating:** Gjakova hat ein Biomasse-Fernwärmenetz (15 MW_th, 20,2 GWh_th
+   2024/25) [Q1]. Wenn dein Haus erreichbar ist, kann ein Anschluss günstiger und
+   winterfester sein als eine Wärmepumpe.
+2. **Dachstatik und Ost-West-Aufteilung:** 2,5 + 2,5 kWp oder 3 + 3 kWp; zwei MPPT-
+   Eingänge; Verschattung prüfen.
+3. **Zähler/Anschluss:** 7-kWp-Grenze, KEDS-Anschluss, ERO-Autorisierung; 60–120 Tage
+   [P1][P2][P6].
+4. **Förderung:** aktuelle Runde auf e-Kosova/KEEF prüfen; 2024er-Sätze sind Anhaltspunkt,
+   keine Garantie.
+
+**Alternative Aufteilung, wenn du zuerst die Rechnung senken willst:** 6 kWp PV
+(≈6.600 kWh/Jahr, netto ~3.100–3.800 € nach Förderung) + Dachboden; Wärmepumpe später.
+PV allein amortisiert sich in **7–9 Jahren**, lässt aber den Winterpeak und die
+Heizungsabhängigkeit stehen. Für „Kosova retten“ ist die erste Variante besser, für
+„Geld zurück“ die zweite.
+
 ## Persönliche Quellen
 
 **[P1] KEDS, Prosumer Information Center.** Prosumer-Status, 0,4-kV-Anschluss,
